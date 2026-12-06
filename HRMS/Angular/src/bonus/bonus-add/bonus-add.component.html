@@ -1,0 +1,75 @@
+
+<section class="employee">
+
+
+    <div class="row mt-4 mb-4">
+      <div class="col-md-9 grid-margin stretch-card">
+        <div class="card">
+          <div class="card-body">
+            <h6 class="card-title">{{'header.bonus'|translate}}</h6>
+  
+            <form [formGroup]="addBonusForm" (ngSubmit)="onsubmit()">
+  
+              <label class="form-label" style="display: block">{{'label.amount'|translate}}</label>
+  
+              <input type="number" class="form-control" formControlName="amount">
+  
+              <div *ngIf="addBonusForm.get('amount').invalid &&addBonusForm.get('amount').touched"
+              class="text-danger">
+              {{ 'label.amount' | translate }} required
+            </div>
+  
+  
+              <app-input-text formControlName="title" [label]="'label.title' | translate"></app-input-text>
+  
+  
+  
+              <label class="form-label" style="display: block">{{'label.date'|translate}}</label>
+  
+              <input type="text" placeholder="Datepicker" class="form-control" bsDatepicker formControlName="date" [bsConfig]="bsConfig" [dateCustomClasses]="dateCustomClasses" >
+  
+  
+  
+              <div class="mb-3">
+                <label for="exampleFormControlTextarea1" class="form-label">{{'label.describtion' | translate}}</label>
+                <textarea class="form-control" id="exampleFormControlTextarea1" rows="5"
+                  formControlName="describtion"></textarea>
+              </div>
+  
+              <div *ngIf="addBonusForm.get('describtion').invalid &&addBonusForm.get('describtion').touched"
+                class="text-danger">
+                {{ 'label.describtion' | translate }} required
+              </div>
+  
+  
+              <label class="form-label" style="display: block">{{'label.employee'|translate}}</label>
+  
+              <ng-select [searchable]="true" formControlName="employeeId" placeholder="-- {{'label.select'|translate}}
+                                              
+                          --">
+                <ng-option *ngFor="let emp of  employeeList" [value]="emp?.id">
+                  {{ emp?.firstName + " "+ emp?.lastName}}
+                </ng-option>
+              </ng-select>
+  
+              <div *ngIf="addBonusForm.get('employeeId').invalid &&addBonusForm.get('employeeId').touched"
+                class="text-danger">
+                {{'label.pleaseselect'|translate}}
+              </div>
+  
+  
+  
+  
+              <button class="mt-4 btn btn-success  ml-2 " type="submit" [disabled]="addBonusForm.invalid">Save 
+  
+              </button>
+  
+  
+  
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+

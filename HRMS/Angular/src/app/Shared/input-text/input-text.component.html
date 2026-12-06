@@ -1,0 +1,26 @@
+<div class=" mb-3  mt-3">
+  
+    <!-- <span class="input-group-text"><i class="fas fa-user"></i></span> -->
+    <label class="form-label" style="display: block">{{label}}</label>
+    
+
+<!--pending is tthe status of formcontrol when make asyc validation request-->
+
+<input [type]="type" style="color:#000" class="form-control" 
+    (input)="onChange($event.target.value)" (blur)="onTouched()" #input
+    [ngClass]="(controlDir && controlDir.control&&controlDir.control.touched )? !controlDir.control.valid ?'is-invalid':'is-valid':null">
+
+<p class="invalid-feedback"
+    *ngIf="controlDir && controlDir.control&&!controlDir.control.valid&&controlDir.control.touched">
+    <span *ngIf="controlDir.control.errors?.required"> {{label}} Required</span>
+    <span *ngIf="controlDir.control.errors?.pattern">Email not valid</span>
+</p>
+<div class="invalid-feedback d-block"  *ngIf="controlDir && controlDir.control&&!controlDir.control.valid&&controlDir.control.dirty">
+    <span *ngIf="controlDir.control.errors?.emailExist" class="mt-2"> Email Is already Exist</span>
+</div>
+
+
+</div>
+
+
+

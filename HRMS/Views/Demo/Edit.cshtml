@@ -1,0 +1,69 @@
+﻿@model DAL.Permission
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Permission</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="CanView" /> @Html.DisplayNameFor(model => model.CanView)
+                </label>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="CanInsert" /> @Html.DisplayNameFor(model => model.CanInsert)
+                </label>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="CanEdit" /> @Html.DisplayNameFor(model => model.CanEdit)
+                </label>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="CanDelete" /> @Html.DisplayNameFor(model => model.CanDelete)
+                </label>
+            </div>
+            <div class="form-group">
+                <label asp-for="MenuItemsId" class="control-label"></label>
+                <select asp-for="MenuItemsId" class="form-control" asp-items="ViewBag.MenuItemsId"></select>
+                <span asp-validation-for="MenuItemsId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ToEmployeeId" class="control-label"></label>
+                <select asp-for="ToEmployeeId" class="form-control" asp-items="ViewBag.ToEmployeeId"></select>
+                <span asp-validation-for="ToEmployeeId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="AddedBy" class="control-label"></label>
+                <select asp-for="AddedBy" class="form-control" asp-items="ViewBag.AddedBy"></select>
+                <span asp-validation-for="AddedBy" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CreationDate" class="control-label"></label>
+                <input asp-for="CreationDate" class="form-control" />
+                <span asp-validation-for="CreationDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

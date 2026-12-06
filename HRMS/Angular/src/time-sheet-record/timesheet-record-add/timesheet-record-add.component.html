@@ -1,0 +1,90 @@
+<section class="employee">
+
+
+    <div class="row mt-4 mb-4">
+        <div class="col-md-9 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="card-title">{{'sectionButton.timesheetrecord'|translate}}</h6>
+
+                    <form [formGroup]=" AddTimesheetForm" (ngSubmit)="onsubmit()">
+
+                        <label class="form-label" style="display: block">{{'label.date'|translate}}</label>
+
+                        <input type="text" placeholder="Datepicker" class="form-control" bsDatepicker
+                            formControlName="date">
+
+                            <label class="form-label" style="display: block"> {{'label.requiredtimeinminutes'|translate}}</label>
+                            <!---time in mnutes-->
+                            <div class="input-group mb-3">
+
+
+
+                                <input type="number" class="form-control" aria-label="Username"
+                                    aria-describedby="basic-addon1" formControlName="requiredTimeInMinuts">
+                            </div>
+
+                            <label class="form-label" style="display: block">{{'label.employee'|translate}}</label>
+
+                            <select class="form-select mt-3" formControlName="employeeId">
+
+                                <option disabled selected value="">-- {{'label.select'|translate}}
+                                            
+                                    --</option>
+
+                                <option *ngFor="let emp of employeeList" [value]="emp?.id">{{emp?.firstName + " " + emp?.lastName}}
+                                </option>
+                            </select>
+                            <div *ngIf="employeeControl.invalid && employeeControl.touched" class="text-danger">
+                                {{'label.pleaseselect'|translate}}
+                                 </div>
+                                
+                            <label class="form-label" style="display: block">{{'label.timesheetphaseproject'|translate}}</label>
+                            <select class="form-select mt-3" formControlName="projectsId">
+                                <option disabled selected value="">-- {{'label.select'|translate}}
+                                            
+                                    --</option>
+
+
+                                <option *ngFor="let project of projectList" [value]="project?.id">{{project.name}}
+                                </option>
+                            </select>
+
+                            <div *ngIf="projectControl.invalid && projectControl.touched" class="text-danger">
+                                {{'label.pleaseselect'|translate}}
+                                 </div>
+
+                            <label class="form-label" style="display: block">{{'label.timesheetphasename'|translate}}</label>
+                            <select class="form-select mt-3" formControlName="timeSheet_PhaseId">
+                                <option disabled selected value="">-- {{'label.select'|translate}}
+                                            
+                                    --</option>
+
+
+                                <option *ngFor="let sheet of timephaselist" [value]="sheet?.id">{{sheet?.name}}
+                                </option>
+                            </select>
+
+                            <div *ngIf="phaseControl.invalid && phaseControl.touched" class="text-danger">
+                                {{'label.pleaseselect'|translate}}
+                                 </div>
+
+
+                        <app-input-text formControlName="note" [label]="'label.note' | translate"></app-input-text>
+                    
+
+                        <button class="mt-4 btn btn-success  ml-2 " type="submit"
+                        [disabled]=" AddTimesheetForm.invalid">Save TimeSheet Record
+
+                    </button>
+
+
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+

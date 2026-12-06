@@ -1,0 +1,55 @@
+<section class="employee">
+
+
+    <div class="row mt-4 mb-4">
+        <div class="col-md-9 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="card-title">{{'sectionedit.project'|translate}}</h6>
+
+                    <form [formGroup]="editprojectForm" (ngSubmit)="onsubmit()">
+
+                        <app-input-text formControlName="name" [label]="'label.name' | translate"></app-input-text>
+                        <app-input-text formControlName="projectDescription" [label]="'label.describtion' | translate"></app-input-text>
+                       
+                        <label class="form-label" style="display: block">{{'label.startdate'|translate}}</label>
+
+                        <input type="text" placeholder="Datepicker" class="form-control" bsDatepicker
+                            formControlName="startDate">
+
+                            
+                        <label class="form-label" style="display: block">{{'label.enddate'|translate}}</label>
+
+                        <input type="text" placeholder="Datepicker" class="form-control" bsDatepicker
+                            formControlName="endDate">
+
+                            <app-input-text formControlName="contactPerson" [label]="'label.contactname' | translate"></app-input-text>
+
+
+                            <app-input-text formControlName="contactTele" [label]="'label.contacttele' | translate"></app-input-text>
+
+                            <label class="form-label" style="display: block" >{{'label.employees'|translate}}</label>
+
+                            <ng-select [searchable]="true" formControlName="empIds" [multiple]="true">
+                                <ng-option *ngFor="let emp of  emplList" 
+                                            [value]="emp?.id">
+                                            {{ emp?.firstName + emp?.lastName}}
+                                </ng-option>
+                              </ng-select>
+
+
+
+                        <button class="mt-4 btn btn-success  ml-2 " type="submit"
+                        [disabled]="editprojectForm.invalid">{{'sectionedit.project'|translate}}
+
+                    </button>
+
+
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

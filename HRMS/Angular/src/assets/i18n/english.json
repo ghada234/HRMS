@@ -1,0 +1,324 @@
+{
+    "home": {
+      "dir":"ltr",
+      "direction":"left",
+      "cellAlignmentClass": ""
+    },
+
+
+    "header":{
+      "dashboard":"DashBoard",
+      "master":"Master",
+      "attendance":"Attendance",
+      "attendme":"AttendMe",
+      "leave":"Leave",
+      "setting":"Setting",
+      "employee":"Employees",
+      "permission":"Permissions",
+      "menuitem":"MenuItems",
+      "jobtitle":"JobTitle",
+      "station":"Stations",
+      "departement":"Departements",
+      "project":"Projects",
+      "contract":"Contracts",
+
+      "timesheetphase":"TimeSheet Phase",
+      "timesheetrecord":"TimeSheet Record",
+
+      "employeeexit":"Employees Exit",
+      "employeememo":"Employees Memo",
+      "employeetermination":"Employees Termination",
+      "employeecomplaint":"Employees Complaint",
+      "employeewarning":"Employees Warning",
+      "employeeofmonth":"EmployeeOfMonth",
+      "employeebadge":"Employee Badge",
+      "timesheet":"TimeSheet",
+      "loan":"Loan",
+      "commission":"Commission",
+      "salary":"Salary",
+      "salarypayslip":"salarypayslip",
+      "deducation":"Deducation",
+      "bonus":"Bonus"
+
+
+
+    },
+
+
+    "sectionButton":{
+      "employee":"Add Employee",
+      "permission":"Add Permission",
+      "menuitem":"Add MenuItem",
+      "jobtitle":"Add JobTitle",
+      "station":"Add Station",
+      "departement":"Add Department",
+      "project":"Add Project",
+      "contract":"Add Contract",
+
+      "timesheetphase":"Add Timesheet phase",
+      "timesheetrecord":"Add Timesheet Record",
+      "employeeexit":"Add Exit",
+      "employeememo":"Add Memo",
+      "employeetermination":"Add Termination",
+      "employeecomplaint":"Add Complaint",
+      "employeewarning":"Add Warning",
+      "loan":"Add Loan",
+      "commission":"Add Commission",
+
+      "salary":"Add Salary",
+      "salarypayslip":"Add SalaryPaySlip",
+      "deducation":" Add Deducation",
+      "bonus":"Add Bonus"
+
+    },
+
+
+    "sectionedit":{
+      "employee":"Edit Employee",
+      "permission":"Edit Permission",
+      "menuitem":"Edit MenuItem",
+      "jobtitle":"Edit JobTitle",
+      "station":"Edit Station",
+      "departement":"Edit Department",
+      "project":"Edit Project",
+      "contract":"Edit Contract",
+
+      "timesheetphase":"EditTimesheet phase",
+      "timesheetrecord":"Edit Timesheet Record",
+
+      "employeeexit":"Edit Exit",
+      "employeememo":"Edit Memo",
+      "employeetermination":"Edit Termination",
+      "employeecomplaint":"Edit Complaint",
+      "employeewarning":"Edit Warning",
+      "badges":"Edit Badge",
+      "loan":"Edit Loan",
+      "commission":"Edit Commission",
+      "salary":"Edit Salary",
+      "salarypayslip":"Edit SalaryPaySlip",
+      "deducation":" Edit Deducation",
+      "bonus":"Edit Bonus"
+
+
+
+    },
+
+    
+
+    "sectionInfo":{
+      "employee":"Employees Info",
+      "permission":"Permissions Info",
+      "menuitem":"MenuItems Info" ,
+      "jobtitle":"JobTitles Info",
+      "station":"Stations Info" ,
+      "departement":"Departments Info",
+      "project":"Projects Info",
+      "contract":"Contracts Info",
+
+      "timesheetphase":"TimeSheet Phases Info",
+      "timesheetrecord":"Timesheet Records Info",
+
+      "employeeexit":" Exit Info",
+      "employeememo":"Memo Info",
+      "employeetermination":"Termination Info",
+      "employeecomplaint":"Complaint Info",
+      "employeewarning":"Warning Info",
+
+      "attendance":"Attendance Info",
+      "loan":"Loan Info",
+      "commission":"Commission Info",
+      "salary":" Salary Info",
+      "salarypayslip":"SalaryPaySlip Info",
+      "deducation":"Deducation Info",
+      "bonus":"Bonus Info"
+
+    },
+
+    "sectiondetail":{
+      "employee":"Employee Detail",
+      "permission":"Permission Detail",
+      "menuitem":"MenuItem Detail" ,
+      "jobtitle":"JobTitle Detail",
+      "station":"Station Detail" ,
+      "departement":"Department Detail",
+      "project":"Project Detail",
+      "contract":"Contract Detail",
+
+      "timesheetphase":"TimeSheet Phases Detail",
+      "timesheetrecord":"Timesheet Records Detail",
+
+      "employeeexit":" Exit Detail",
+      "employeememo":"Memo Detail",
+      "employeetermination":"Termination Detail",
+      "employeecomplaint":"Complaint Detail",
+      "employeewarning":"Warning Detail",
+      "badges":"Badge Detail",
+      "commission":"Commission Detail",
+      "loan":"Loan Detail",
+      "salary":"Salary Detail",
+      "salarypayslip":"SalaryPaySlip Detail",
+      "deducation":"Deducation Detail",
+      "bonus":"Bonus Detail"
+
+    },
+
+    
+
+    "label":{
+      "firstname":"FirstName",
+      "middlename":"MiddleName",
+      "lastname":"LastName",
+      "gender":"Gender",
+      "mobilenumber":"MobileNumber",
+      "email":"Email",
+      "creationdate":"CreationDate",
+
+      "password":"Password",
+      "address":"Address",
+      "city":"City",
+      "province":"Province",
+      "homephonenumber":"Home Number",
+      "birthdate":"BirthDate",
+      "startdate":"StartDate",
+      "enddate":"EndDate",
+      "officephonenumber":"office Phone Number",
+       "emergancyname":" Emergancy Contact Person Name",
+       "emergancymobile":" Emergancy Contact Person Mobile",
+       "matrialstatus":"Matrial Status",
+       "countery":"Countery",
+       "emplyeeid":"Employee ID",
+       "profile":"Profile",
+       "addedby":"AddedBy",
+       "personalinformation":"Personal Information",
+       "emergancycontact":"Emergancy Contact",
+       "name":"Name",
+       "employee":"Employee",
+       "canview":"CanView",
+       "caninsert":"CanInsert",
+       "candelete":"CanDelete",
+       "canedit":"CanEdit",
+       "menuitem":"Menu Item",
+
+       "navigationurl":"NavigationURL",
+       "describtion":"Describtion",
+       "parent":"Parent",
+       "place":"Place",
+       "information":"Information",
+       "contacttele":"ContactTele",
+       "contactname":"ContactName",
+       "departement":"Department",
+       "station":"Station",
+       "date":"Date",
+       "requiredtimeinminutes":"RequiredTimeInMinutes",
+       "timesheetphasename":"timeSheet_PhaseName",
+       "timesheetphaseproject":"timeSheet_PhaseProject",
+       "note":"Notes",
+       "title":"Title",
+       "employees":"Employees",
+       "fromemployee":"From Employee",
+       "type":"Type",
+       "isconductedinterview":"IsConductedInterview",
+     
+       "hiredate":"HireDate",
+       "islastcontract":"IsLastContract",
+      "jobtitle":"JobTitle",
+      "employeetitle":"EmployeeTitle",
+      "attendme":"Attend Me ",
+      "signinstatus":"signInStatus",
+      "signoutstatus":"signOutStatus",
+      "signin":"signIn",
+      "signout":"signOut",
+"calendar":"calendar",
+"signoutduration":"SignOutDuration",
+"employeeofmonth":"Employee Of The Month",
+"select":"Select",
+"pleaseselect":"Not Allowed ..Please Select",
+"amount":"Amount",
+"CurrencyType": "Currency Type",
+"TaxDeductions": "Tax Deductions",
+"AnnualGrossSalary": "Annual Gross Salary",
+"EstimatedMonthlySalary": "Estimated Monthly Salary",
+"SalaryDetails": "Salary Details",
+"salarypayslip":"Salarypayslip",
+"salaryitem":"Salary Items",
+"hrmodule":"HRModule",
+"totalsalary":"Total Salary"
+
+
+
+
+
+     
+      
+
+
+
+
+
+
+    },
+
+    "toastr":{
+      "signin":"you are already sigin Today",
+      "signout":"You Are Already SiginOut Today"
+    },
+
+ 
+      "exitTypes": {
+        "Resignation": "Resignation",
+        "Retirement": "Retirement",
+        "End_of_Contract": "End of Contract",
+        "End_of_Project": "End of Project",
+        "Dismissal": "Dismissal",
+        "Layoff": "Layoff",
+        "Termination_by_Mutual_Agreement": "Termination by Mutual Agreement",
+        "End_of_Temporary_Appointment": "End of Temporary Appointment",
+        "Death": "Death",
+        "Abandonment": "Abandonment"
+      },
+      "contractTypes": {
+        "Contractual": "Contractual",
+        "probationary": "Probationary",
+        "Permenant": "Permanet"
+      },
+      "badgesTypes":{
+
+        "Team_Player": "Team Player",
+        "Creative": "Creative",
+        "Expert": "Expert",
+        "Strategist": "Strategist",
+        "Cooperative": "Cooperative"
+      },
+     "attendanceTypes":{
+
+      "Regular": "Regular",
+      "Casual": "Casual",
+      "Meeting": "Meeting"
+     },
+     "currencyTypes":{
+
+      "Pound": "Egyptian Pound",
+      "Dollar": "Dollar"
+    
+     },
+
+     "hrModule":{
+
+      "Salary": "Salary",
+      "Commission": "Commission",
+      "Loan": "Loan",
+      "Deduction": "Deduction",
+      "Bouns": "Bonus",
+      "Calender": "Calendar",
+      "Attendance": "Attendance",
+      "Phase": "Phase",
+      "Project": "Project"
+    
+     }
+      
+    
+
+
+
+
+  }

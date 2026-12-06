@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>HRMS</name>
+    </assembly>
+    <members>
+        <member name="M:HRMS.Controllers.ProjectController.Update(System.Int32,DTO.Project)">
+            
+        </member>
+        <member name="M:HRMS.Controllers.SalaryController.Insert(DTO.Salary)">
+            post
+            
+        </member>
+    </members>
+</doc>

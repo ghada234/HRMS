@@ -1,0 +1,10 @@
+.ngx-datatable {
+   min-height: 100vh; 
+  }
+
+  :host {
+    display: block;
+    width: 100%;
+    height: 100%;
+    
+  }

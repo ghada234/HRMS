@@ -1,0 +1,119 @@
+<section class="employee">
+
+    <div>
+
+        <div class="page-header mt-3">
+            <button type="button" class="btn btn-outline-primary btn-icon-text me-2 mb-3"
+                (click)="genertaesalarypayslip(salary)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="feather feather-printer btn-icon-prepend">
+                    <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                    <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                Print
+            </button>
+            <div class="row" style="margin-bottom: 10px;">
+                <div class="col-sm-12">
+                    <h3 class="page-title">{{'sectiondetail.salarypayslip'|translate}}</h3>
+
+                    <div class="card mb-0 mt-3">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6 ">
+
+
+                                    <h5 class="mt-3">{{'label.employee'|translate}} :</h5>
+                                    <p>{{salary?.employeeFirstName
+                                        + " " + salary?.employeeMiddleName + " " + salary?.employeeLastName }}</p>
+
+                                    <h5 class="mt-3">{{'label.address'|translate}} :</h5>
+                                    <p>{{salary?.employeeAddress
+                                        }}</p>
+
+                                    <h5 class="mt-3">{{'label.email'|translate}} :</h5>
+                                    <p>{{salary?.employeeEmail
+                                        }}</p>
+
+                                    <h5 class="mt-3">{{'label.mobilenumber'|translate}} :</h5>
+                                    <p>{{salary?.employeeMobile
+                                        }}</p>
+
+                                    <h5 class="mt-3">{{'label.totalsalary'|translate}} :</h5>
+                                    <p>{{salary?.totalSalary
+                                        }}</p>
+
+                                    <!-- <h5 class="mt-3">Added By :</h5> <p>{{permission.addedByFirstName+ "  " +permission.addedByLastName }}</p> -->
+                                </div>
+
+
+
+                                <div class="col-md-6">
+
+                                    <h5 class="mt-3">{{'label.startdate'|translate}}:</h5>
+                                    <p>{{salary.startDate | date}}</p>
+                                    <h5 class="mt-3">{{'label.enddate'|translate}}:</h5>
+                                    <p>{{salary.endDate|date}}</p>
+
+
+
+                                    <h5 class="mt-3">{{'label.addedby'|translate}} :</h5>
+                                    <p>{{salary.addedByFirstName+ " " + salary.addedByLastName }}</p>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <div class="card" style="margin: 30px 0px;">
+
+
+                <div class="card-body">
+
+                    <div class="card-title">
+                        <h5>{{'label.salaryitem'|translate}}</h5>
+
+                    </div>
+
+                    <div class="table-responsive" style="width:80%">
+
+                        <table id="dataTableExample" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>{{'label.name'|translate}}</th>
+                                    <th>{{'label.amount'|translate}}</th>
+                                    <th>{{'label.hrmodule'|translate}}</th>
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let item of salary?.salaryItems">
+
+                                    <td>{{item?.name}}</td>
+                                    <td>{{item?.amount}}</td>
+                                    <td>{{item?.hrModule|hrModule |translate}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</section>
+
+<div *ngIf="salaryforinvoice">
+
+    <app-payslipforsalary [salarypayslip]="salaryforinvoice"></app-payslipforsalary>
+
+</div>

@@ -1,0 +1,152 @@
+<section class="Permission" style="margin:30px 0px">
+    <h3>{{'header.menuitem'|translate}}</h3>
+
+    <div class="row" style="margin-top: 20px;">
+        <div class="col-md-12 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="card-title">{{'sectionInfo.menuitem'|translate}} </h6>
+                    <button *appIsGranted="{ menuURL: 'menu', permissionType: 'Insertion'}" type="button" class="btn btn btn-dark btn-icon-text mb-2 mb-md-0" routerLink="add">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="feather feather-plus">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        {{'sectionButton.menuitem' |translate}}
+                    </button>
+
+
+                    <!-- <div class="table-responsive">
+                        <button type="button" class="btn btn btn-dark btn-icon-text mb-2 mb-md-0" routerLink="add">
+
+                            Add New MenuItem
+                        </button>
+
+                        <table id="dataTableExample" class="table">
+                            <thead>
+                                <tr>
+                                    <th>MenuItem</th>
+                                    <th>Navigate URL</th>
+                                    <th></th>
+                                    <th></th>
+
+                                </tr>
+
+                            </thead>
+                            <tbody>
+
+                                <tr *ngFor="let item of menuItems">
+
+                                    <td>{{item?.title}}</td>
+
+                                    <td>{{item?.navigateURL}}</td>
+
+                                    <td><a class="btn btn btn-dark" routerLink="edit/{{item?.id}}">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="feather feather-edit btn-icon-prepend">
+                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7">
+                                            </path>
+                                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z">
+                                            </path>
+                                        </svg>
+
+                                        Edit
+                                    </a>
+
+                                </td>
+
+                                <td><a class="btn btn btn-danger" href="/en-us/Employees/Edit/1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round"
+                                        class="feather feather-x">
+                                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                                    </svg>
+
+                                    Delete
+                                </a></td>
+
+
+
+
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+
+                    </div> -->
+
+                    <ngx-datatable class="material container striped" [rows]="menuItems" [limit]="10" dir="{{'home.dir'| translate}}"
+                        [columnMode]="'flex'" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
+                        [scrollbarH]="true" style="margin-top: 20px;">
+
+                        <ngx-datatable-column name="{{'label.menuitem'|translate}}" [flexGrow]="2">
+                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                {{ row?.title | titlecase }}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column name="{{'label.navigationurl'|translate}}" [flexGrow]="2">
+                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                {{row?.navigateURL}}
+                            </ng-template>
+                        </ngx-datatable-column>
+
+
+
+
+
+
+
+                        <ngx-datatable-column name="Action" [flexGrow]="2">
+                            <ng-template let-row="row" ngx-datatable-cell-template>
+
+                                <a *appIsGranted="{ menuURL: 'menu', permissionType: 'Edit'}"  class="btn btn-secondary" routerLink="edit/{{row?.id}}" style="margin-right: 5px;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" class="feather feather-edit btn-icon-prepend">
+                                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                    </svg>
+
+
+                                </a>
+
+                                <a class="btn btn btn-success" routerLink="detail/{{row.id}}">
+
+
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" class="feather feather-eye">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                </a>
+
+
+                            </ng-template>
+
+                        </ngx-datatable-column>
+
+
+
+
+
+
+
+
+
+
+                    </ngx-datatable>
+
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

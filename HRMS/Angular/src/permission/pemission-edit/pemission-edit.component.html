@@ -1,0 +1,74 @@
+<section class="employee">
+
+
+    <div class="row mt-4 mb-4">
+        <div class="col-md-9 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="card-title">{{'sectionedit.permission'|translate}}</h6>
+
+                    <!--form Add Permission-->
+                    <form [formGroup]="PemissionEditForm" (ngSubmit)="onsubmit()">
+
+                        <label class="form-label" style="display: block">{{'label.employee'|translate}}</label>
+                        <select class="form-select mt-3" formControlName="gender" formControlName="toEmployeeId">
+
+
+
+                            <option *ngFor="let emp of employees" [value]="emp.id">{{emp.firstName +" " +emp.lastName}}
+                            </option>
+                        </select>
+
+                        <label class="form-label" style="display: block">{{'label.menuitem'|translate}}</label>
+                        <select class="form-select mt-3" formControlName="menuItemsId">
+
+
+
+                            <option *ngFor="let item of menuitems" [value]="item.id">{{item.title}}
+                            </option>
+                        </select>
+
+
+                        <div class="form-check mt-3 mb-3">
+                            <input class="form-check-input" type="checkbox" value="" id="flexCheckChecked"  class="ml-4" formControlName="canView" checked>
+                            <label class="form-check-label" for="flexCheckChecked">
+                                {{'label.canview'|translate}}
+                            </label>
+                          </div>
+
+                          <div class="form-check mt-3 mb-3">
+                            <input class="form-check-input" type="checkbox" value="" id="flexCheckChecked"  class="ml-4" formControlName="canInsert" checked>
+                            <label class="form-check-label" for="flexCheckChecked">
+                                {{'label.caninsert'|translate}}
+                            </label>
+                          </div>
+
+
+                          <div class="form-check mt-3 mb-3">
+                            <input class="form-check-input" type="checkbox" value="" id="flexCheckChecked"  class="ml-4" formControlName="canEdit" checked>
+                            <label class="form-check-label" for="flexCheckChecked">
+                                {{'label.canedit'|translate}}
+                            </label>
+                          </div>
+
+
+                          <div class="form-check mt-3 mb-3">
+                            <input class="form-check-input" type="checkbox" value="" id="flexCheckChecked"  class="ml-4" formControlName="canDelete" checked>
+                            <label class="form-check-label" for="flexCheckChecked">
+                                {{'label.candelete'|translate}}
+                            </label>
+                          </div>
+
+
+                          <button class="mt-4 btn btn-success  ml-2 " type="submit"
+                          [disabled]="PemissionEditForm.invalid">{{'sectionedit.permission'|translate}}
+
+                      </button>
+
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

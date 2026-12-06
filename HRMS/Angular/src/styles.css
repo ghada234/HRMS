@@ -1,0 +1,43 @@
+/* You can add global styles to this file, and also import other style files */
+
+
+@import  "../node_modules/ngx-spinner/animations/ball-spin-clockwise-fade";
+@import  "../node_modules/ngx-bootstrap/datepicker/bs-datepicker.css";
+
+
+
+@import "../node_modules/ngx-toastr/toastr.css";
+@import "~@ng-select/ng-select/themes/default.theme.css";
+
+@import "~@ng-select/ng-select/themes/material.theme.css";
+
+
+@import '~@swimlane/ngx-datatable/index.css';
+@import '~@swimlane/ngx-datatable/themes/material.css';
+@import '~@swimlane/ngx-datatable/themes/dark.css';
+@import '~@swimlane/ngx-datatable/themes/bootstrap.css';
+@import '~@swimlane/ngx-datatable/assets/icons.css';
+
+
+.flex-fill {
+    flex: 1 1 auto!important;
+}
+
+
+.fc .fc-col-header-cell-cushion {
+    display: inline-block;
+    padding: 2px 4px;
+  }
+  ::ng-deep ngx-datatable-cell {
+    text-align: center;
+    font-weight: 800;
+  }
+
+
+  ::ng-deep datatable-header {
+    background-color: #f0f0f0;
+  }
+
+  ::ng-deep .datatable-header-cell{
+    
+  }

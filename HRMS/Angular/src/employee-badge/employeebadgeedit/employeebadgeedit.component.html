@@ -1,0 +1,59 @@
+
+
+
+<section class="employee">
+
+
+    <div class="row mt-4 mb-4">
+        <div class="col-md-9 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="card-title">{{'header.employeebadge'|translate}}</h6>
+
+                    <form [formGroup]="AddBadge" (ngSubmit)="onsubmit()">
+
+                        <label class="form-label" style="display: block">{{'label.type'|translate}}</label>
+                        <label class="form-label" style="display: block">{{'label.type'|translate}}</label>
+                        <select class="form-select"  formControlName="type">
+                            <option disabled selected value="">-- {{'label.select'|translate}} --
+                                
+                                <option *ngFor="let badgetype of getBadgeTypeValues()" [value]="badgetype">{{ badgetype | badgeType| translate }}</option>
+                        </select>
+
+             
+                                   
+
+                                 
+
+
+    
+
+
+                        <label class="form-label" style="display: block">{{'label.employee'|translate}}</label>
+
+                        <ng-select [searchable]="true" formControlName="toEmployeeId" placeholder=" --{{'label.select'|translate}}--">
+                            <ng-option *ngFor="let emp of  employeeList" 
+                                        [value]="emp?.id">
+                                        {{ emp?.firstName + emp?.lastName}}
+                            </ng-option>
+                          </ng-select>
+
+                          
+
+
+                        <button class="mt-4 btn btn-success  ml-2 " type="submit"  [disabled]="AddBadge.invalid"
+                      >Save 
+
+                    </button>
+
+
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+

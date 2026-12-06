@@ -1,0 +1,29 @@
+<section class="employee">
+
+
+    <div class="row mt-4 mb-4">
+        <div class="col-md-9 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="card-title">{{'sectionButton.jobtitle'|translate}}</h6>
+
+                    <form [formGroup]="jobAddForm" (ngSubmit)="onsubmit()">
+
+                        <app-input-text formControlName="name" [label]="'label.name' | translate"></app-input-text>
+                        <app-input-text formControlName="describtion" [label]="'label.describtion' | translate"></app-input-text>
+                  
+
+                        <button class="mt-4 btn btn-success  ml-2 " type="submit"
+                        [disabled]="jobAddForm.invalid">Save JobTitle
+
+                    </button>
+
+
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

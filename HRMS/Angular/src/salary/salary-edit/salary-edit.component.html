@@ -1,0 +1,141 @@
+
+<!-- <h2>Add Salary</h2>
+<form [formGroup]="addSalaryForm" (ngSubmit)="onSubmit()">
+  <div>
+    <label for="id">ID:</label>
+    <input type="number" id="id" formControlName="id" required>
+  </div>
+  <div>
+    <label for="currencyType">Currency Type:</label>
+    <input type="number" id="currencyType" formControlName="currencyType" required>
+  </div>
+  <div>
+    <label for="taxDeductions">Tax Deductions:</label>
+    <input type="number" id="taxDeductions" formControlName="taxDeductions" required>
+  </div>
+  <div>
+    <label for="annualGrossSalary">Annual Gross Salary:</label>
+    <input type="number" id="annualGrossSalary" formControlName="annualGrossSalary" required>
+  </div>
+  <div>
+    <label for="estimatedMonthlySalary">Estimated Monthly Salary:</label>
+    <input type="number" id="estimatedMonthlySalary" formControlName="estimatedMonthlySalary" required>
+  </div>
+  <div formArrayName="salaryDetails">
+    <h3>Salary Details</h3>
+    <div *ngFor="let salaryDetailGroup of salaryDetails.controls; let i = index" [formGroup]="salaryDetailGroup">
+ 
+      <div>
+        <label for="property1">Property 1:</label>
+        <input type="text" id="property1" formControlName="property1" required>
+      </div>
+      <div>
+        <label for="property2">Property 2:</label>
+        <input type="text" id="property2" formControlName="property2" required>
+      </div>
+   
+      <button type="button" (click)="removeSalaryDetail(i)">Remove</button>
+    </div>
+    <button type="button" (click)="addSalaryDetail()">Add Salary Detail</button>
+  </div>
+  <button type="submit" [disabled]="addSalaryForm.invalid">Add Salary</button>
+</form>
+
+ -->
+
+
+
+
+
+ <section class="employee">
+
+
+    <div class="row mt-4 mb-4">
+        <div class="col-md-10 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <h4 style="margin: 15px 0px;">{{'sectionedit.salary'|translate}}</h4>
+
+                    <form [formGroup]="editSalaryForm" (ngSubmit)="onSubmit()">
+                        <label class="form-label" style="display: block">{{'label.CurrencyType'|translate}}</label>
+                        <select class="form-select" formControlName="currencyType">
+                            <option disabled selected value="">-- {{'label.select'|translate}}
+
+                            <option *ngFor="let currTypee of  getCurrencyTypeValues()" [value]="currTypee">{{ currTypee
+                                | currencyType| translate }}</option>
+                        </select>
+
+
+                        <label class="form-label" style="display: block">{{'label.TaxDeductions'|translate}}</label>
+
+                        <input type="number" class="form-control" formControlName="taxDeductions">
+
+                        <div *ngIf="editSalaryForm.get('taxDeductions').invalid &&editSalaryForm.get('taxDeductions').touched"
+                            class="text-danger">
+                            {{ 'label.TaxDeductions' | translate }} required
+                        </div>
+
+                        <label class="form-label" style="display: block">{{'label.AnnualGrossSalary'|translate}}</label>
+
+                        <input type="number" class="form-control" formControlName="annualGrossSalary">
+
+                        <div *ngIf="editSalaryForm.get('annualGrossSalary').invalid &&editSalaryForm.get('annualGrossSalary').touched"
+                            class="text-danger">
+                            {{ 'label.AnnualGrossSalary' | translate }} required
+                        </div>
+
+
+                        <!-- <label class="form-label"
+                            style="display: block">{{'label.EstimatedMonthlySalary'|translate}}</label>
+
+                        <input type="number" class="form-control" formControlName="estimatedMonthlySalary">
+
+                        <div *ngIf="editSalaryForm.get('estimatedMonthlySalary').invalid &&editSalaryForm.get('estimatedMonthlySalary').touched"
+                            class="text-danger">
+                            {{ 'label.EstimatedMonthlySalary' | translate }} required
+                        </div> -->
+
+<hr>
+                        <div formArrayName="salaryDetails" style="margin-top: 30px;">
+                            <h3 style="margin: 10px 0px;">{{'label.SalaryDetails' |translate}}</h3>
+                            <div *ngFor="let salaryDetailGroup of salaryDetails.controls; let i = index"
+                                [formGroup]="salaryDetailGroup" class="salary-detail-row" style="margin: 10px 0px;">
+
+                                <label class="form-label">{{'label.name'|translate}}</label>
+
+                                <input type="text" class="form-control" formControlName="name">
+
+                                <div *ngIf="salaryDetailGroup.get('name').invalid &&salaryDetailGroup.get('name').touched"
+                                    class="text-danger">
+                                    {{ 'label.name'| translate }} required
+                                </div>
+
+                                <label class="form-label">{{'label.amount'|translate}}</label>
+
+                                <input type="number" class="form-control" formControlName="amount">
+
+                                <div *ngIf="salaryDetailGroup.get('amount').invalid &&salaryDetailGroup.get('amount').touched"
+                                    class="text-danger">
+                                    {{ 'label.amount' | translate }} required
+                                </div>
+
+                                <button type="button" (click)="removeSalaryDetail(i)" class="btn btn-danger"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-trash-2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg></button>
+                            </div>
+                            <button type="button" (click)="addSalaryDetail()" class="btn btn-dark">Add Salary Detail</button>
+                        </div>
+
+
+
+                        <button class="mt-4 btn btn-success  ml-2 " type="submit"
+                            [disabled]="editSalaryForm.invalid  || salaryDetails.length === 0">Save
+
+                        </button>
+
+
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

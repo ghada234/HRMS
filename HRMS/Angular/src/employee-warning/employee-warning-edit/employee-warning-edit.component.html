@@ -1,0 +1,51 @@
+<section class="employee">
+
+
+    <div class="row mt-4 mb-4">
+        <div class="col-md-9 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="card-title">{{'sectionedit.employeewarning'|translate}}</h6>
+
+                    <form [formGroup]="EditWarnignForm" (ngSubmit)="onsubmit()">
+
+                        <app-input-text formControlName="title" [label]="'label.title' | translate"></app-input-text>
+
+             
+                                    <label class="form-label" style="display: block">{{'label.date'| translate}}</label>
+
+                                    <input type="text" placeholder="Datepicker" class="form-control" bsDatepicker
+                                        formControlName="date">
+
+
+                        <app-input-text formControlName="describtion" [label]="'label.describtion' | translate"></app-input-text>
+
+
+                        <label class="form-label" style="display: block" >{{'label.employees'| translate}}</label>
+
+                        <ng-select [searchable]="true" formControlName="empIds" [multiple]="true" placeholder=" --{{'label.select'|translate}}--">
+                            <ng-option *ngFor="let emp of  employeeList" 
+                                        [value]="emp?.id">
+                                        {{ emp?.firstName +" "+emp?.lastName}}
+                            </ng-option>
+                          </ng-select>
+
+                
+
+                        <button class="mt-4 btn btn-success  ml-2 " type="submit" [disabled]="EditWarnignForm.invalid"  
+                      >{{'sectionedit.employeewarning'|translate}}
+
+                    </button>
+
+
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+

@@ -1,0 +1,15 @@
+ @import "../../assets/css/demo1/style.min.css"; 
+
+
+
+.row>* {
+    flex-shrink: 0;
+   
+  
+    padding-right: calc(var(--bs-gutter-x) * .5);
+    padding-left: calc(var(--bs-gutter-x) * .5);
+    margin-top: var(--bs-gutter-y)
+} 
+
+
+

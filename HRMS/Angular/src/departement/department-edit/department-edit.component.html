@@ -1,0 +1,39 @@
+<section class="employee">
+
+
+    <div class="row mt-4 mb-4">
+        <div class="col-md-9 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="card-title">{{'sectionedit.departement'|translate}}</h6>
+
+                    <form [formGroup]="EditDepartmentForm" (ngSubmit)="onsubmit()">
+
+                        <app-input-text formControlName="name" [label]="'label.name' | translate"></app-input-text>
+                        <app-input-text formControlName="information" [label]="'label.information' | translate"></app-input-text>
+                        <app-input-text formControlName="place" [label]="'label.place' | translate"></app-input-text>
+
+                        <!--station-->
+                        <label class="form-label" style="display: block">Station</label>
+                        <select class="form-select mt-3"  formControlName="stationsId">
+
+
+
+                            <option *ngFor="let station of stationList" [value]="station.id">{{station.name}}
+                            </option>
+                        </select>
+
+                        <button class="mt-4 btn btn-success  ml-2 " type="submit"
+                        [disabled]="EditDepartmentForm.invalid">{{'sectionedit.departement'|translate}}
+
+                    </button>
+
+
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

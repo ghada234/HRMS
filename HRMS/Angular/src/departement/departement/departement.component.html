@@ -1,0 +1,210 @@
+<section class="Permission" style="margin:30px 0px">
+    <h3>{{'header.departement'|translate}}</h3>
+
+    <div class="row" style="margin-top: 20px;">
+        <div class="col-md-12 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="card-title">{{'sectionInfo.departement'|translate}} </h6>
+                    <button *appIsGranted="{ menuURL: 'department', permissionType: 'Insertion'}"  type="button" class="btn btn btn-dark btn-icon-text mb-2 mb-md-0" routerLink="add">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="feather feather-plus">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+
+                        {{'sectionButton.departement' |translate}}</button>
+
+
+                    <!-- 
+    
+                    <div class="table-responsive">
+                        <button type="button" class="btn btn btn-dark btn-icon-text mb-2 mb-md-0" routerLink="add">
+
+                            Add Departmnet
+                        </button>
+                        <table id="dataTableExample" class="table">
+                            <thead>
+                                <tr>
+                                    <th>Departmnet</th>
+                                    <th>Place</th>
+                                    <th>Creation Date</th>
+                                    <th>Added By</th>
+                                    <th>Parent</th>
+                                   
+                               
+
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                                <tr *ngFor="let item of departmentList">
+                                    <td>{{item?.name}}</td>
+
+                                    <td>{{item?.place}}</td>
+
+                                    <td>{{item?.creationDate | date}}</td>
+
+                                    <td>{{item?.addedByFirstName + item?.addedByLastName}}</td>
+                                    <td>{{item?.parentId}}</td>
+                                    <td><a class="btn btn btn-dark" routerLink="edit/{{item?.id}}">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="feather feather-edit btn-icon-prepend">
+                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7">
+                                            </path>
+                                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z">
+                                            </path>
+                                        </svg>
+
+                                        Edit
+                                    </a>
+
+                                </td>
+
+
+
+                                 
+
+
+                                 
+                                    <td>
+                                        <a class="btn btn btn-success" routerLink="detail/{{item?.id}}">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round"
+                                                class="feather feather-check-square btn-icon-prepend">
+                                                <polyline points="9 11 12 14 22 4"></polyline>
+                                                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11">
+                                                </path>
+                                            </svg>
+
+                                            Details
+                                        </a>
+                                    </td>
+                                    <td><a class="btn btn btn-danger" href="/en-us/Employees/Edit/1">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round"
+                                                class="feather feather-x">
+                                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                                            </svg>
+
+                                            Delete
+                                        </a></td>
+
+
+
+
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div> -->
+
+
+                    <!--ngx datable-->
+
+
+                    <ngx-datatable class="material container striped" [rows]="departmentList" [limit]="10"
+                        [columnMode]="'force'" [headerHeight]="50" [footerHeight]="50" rowHeight="auto"
+                        [scrollbarH]="true" style="margin-top: 20px;">
+
+                        <ngx-datatable-column name="{{'label.departement'|translate}}"
+                        
+                        [resizeable]="true"
+                        [sortable]="true"
+                        [draggable]="true"
+                        [canAutoResize]="true" name="Name" prop="name"
+                        >
+                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                {{ row?.name | titlecase }}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column name="{{'label.place'|translate}}"
+                        [resizeable]="true"
+                        [sortable]="true"
+                        [draggable]="true"
+                        [canAutoResize]="true" name="Placee" prop="place"
+                        >
+                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                {{row?.place | titlecase }}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column name="{{'label.creationdate'|translate}}">
+                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                {{row?.creationDate | date}}
+                            </ng-template>
+                        </ngx-datatable-column>
+                        <ngx-datatable-column name="{{'label.addedby'|translate}}" >
+                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                {{row?.addedByFirstName + row?.addedByLastName}}
+                            </ng-template>
+                        </ngx-datatable-column>
+
+                        <ngx-datatable-column name="{{'label.parent'|translate}}">
+                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                {{row?.parentId}}
+                            </ng-template>
+                        </ngx-datatable-column>
+
+
+
+                        <ngx-datatable-column name="Action" >
+                            <ng-template let-row="row" ngx-datatable-cell-template>
+
+                                <a *appIsGranted="{ menuURL: 'department', permissionType: 'Edit'}"  class="btn btn-secondary" routerLink="edit/{{row?.id}}" style="margin-right: 5px;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" class="feather feather-edit btn-icon-prepend">
+                                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                    </svg>
+
+
+                                </a>
+
+                                <a class="btn btn btn-success" routerLink="detail/{{row.id}}" >
+
+
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" class="feather feather-eye">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                </a>
+
+
+                            </ng-template>
+
+                        </ngx-datatable-column>
+
+
+
+
+
+
+
+
+
+
+                    </ngx-datatable>
+
+
+                    <!--ngx datatable-->
+
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</section>

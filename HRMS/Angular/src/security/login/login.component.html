@@ -1,0 +1,59 @@
+
+<div class="main-wrapper __web-inspector-hide-shortcut__">
+    <div class="page-wrapper full-page">
+        <div class="page-content d-flex align-items-center justify-content-center">
+
+            <div class="row w-100 mx-0 auth-page">
+                <div class="col-md-8 col-xl-6 mx-auto">
+                    <div class="card">
+                        <div class="row">
+            <div class="col-md-4 pe-md-0">
+              <div class="auth-side-wrapper">
+
+              </div>
+            </div>
+            <div class="col-md-8 ps-md-0">
+              <div class="auth-form-wrapper px-4 py-5">
+                <a href="#" class="noble-ui-logo d-block mb-2">HRMS<span>System</span></a>
+                <h5 class="text-muted fw-normal mb-4">Welcome back! Log in to your account.</h5>
+               
+                <form class="forms-sample" [formGroup]="loginForm" (ngSubmit)="onsubmit()" class="forms-sample">
+
+
+                    <div class="mb-3 ">
+                        <app-input-text formControlName="email"
+                            [label]="'Email'"></app-input-text>
+                    </div>
+
+
+
+
+                    <div class="mb-3" >
+                        <app-input-text formControlName="password" [label]="'Password'"
+                            [type]="'password'"></app-input-text>
+                    </div>
+      
+
+                    <div>
+                        <input class="btn btn btn-dark me-2 mb-2 mb-md-0" value="Sign In"
+                            type="submit" [disabled]="loginForm.invalid">
+                    </div>
+                    <!-- <a class="d-block mt-3 text-muted" href="/en-us/Security/Forget">Forgot Password? Reset</a> -->
+                    <input name="__RequestVerificationToken" type="hidden"
+                        value="CfDJ8DhY7FKuIH1KlYmFFrYIF3R0jqXKiqbz181Yj8vexe35y0efmRNZvz9e0epDAWuQxf5gZ2xOAIQL_NNDglxTpApOR9hk5zevkAwUEUpmtZowcZTCJA5T9-j7ajnKlXomg3i4MIEdR92yxKWgb_oVHGs">
+                </form>
+              
+              </div>
+            </div>
+          </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+

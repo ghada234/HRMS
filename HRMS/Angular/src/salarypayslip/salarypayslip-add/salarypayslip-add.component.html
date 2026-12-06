@@ -1,0 +1,109 @@
+<section class="employee">
+
+
+    <div class="row mt-4 mb-4">
+      <div class="col-md-10 grid-margin stretch-card">
+        <div class="card">
+          <div class="card-body">
+            <h6 class="card-title">{{'header.salarypayslip'|translate}}</h6>
+  
+            <form [formGroup]="addSalaryForm" (ngSubmit)="onsubmit()">
+  
+          
+  
+  
+              
+  
+  
+  
+              <label class="form-label" style="display: block">{{'label.startdate'|translate}}</label>
+  
+              <input type="text" placeholder="Datepicker" class="form-control mt-3 mb-3" bsDatepicker formControlName="startDate" [bsConfig]="bsConfig" [dateCustomClasses]="dateCustomClasses" >
+  
+
+              <label class="form-label" style="display: block">{{'label.enddate'|translate}}</label>
+  
+              <input type="text" placeholder="Datepicker" class="form-control mt-3 mb-3" bsDatepicker formControlName="endDate" [bsConfig]="bsConfig" [dateCustomClasses]="dateCustomClasses" >
+  
+  
+  
+           
+  
+  
+              <label class="form-label mt-3 mb-3"  style="display: block">{{'label.employee'|translate}}</label>
+  
+              <ng-select [searchable]="true" formControlName="employeeId" placeholder="-- {{'label.select'|translate}}
+                                              
+                          --">
+                <ng-option *ngFor="let emp of  employeeList" [value]="emp?.id">
+                  {{ emp?.firstName + " "+ emp?.lastName}}
+                </ng-option>
+              </ng-select>
+  
+              <div *ngIf="addSalaryForm.get('employeeId').invalid &&addSalaryForm.get('employeeId').touched"
+                class="text-danger">
+                {{'label.pleaseselect'|translate}}
+              </div>
+  
+
+
+
+
+                      
+              <hr>
+              <div formArrayName="salaryItems" style="margin-top: 30px;">
+                  <h3 style="margin: 10px 0px;">{{'label.salaryitem' |translate}}</h3>
+                  <div *ngFor="let salaryItemGroup of salaryItems.controls; let i = index"
+                      [formGroup]="salaryItemGroup" class="salary-detail-row" style="margin: 10px 0px;">
+
+                      <label class="form-label">{{'label.name'|translate}}</label>
+
+                      <input type="text" class="form-control" formControlName="name">
+
+                      <div *ngIf="salaryItemGroup.get('name').invalid &&salaryItemGroup.get('name').touched"
+                          class="text-danger">
+                          {{ 'label.name'| translate }} required
+                      </div>
+
+                      <label class="form-label">{{'label.amount'|translate}}</label>
+
+                      <input type="number" class="form-control" formControlName="amount">
+
+                      <div *ngIf="salaryItemGroup.get('amount').invalid &&salaryItemGroup.get('amount').touched"
+                          class="text-danger">
+                          {{ 'label.amount' | translate }} required
+                      </div>
+
+                      <label class="form-label" style="display: block">{{'label.hrmodule'|translate}}</label>
+                      <select class="form-select"  formControlName="hRModule">
+                          <option disabled selected value="">-- {{'label.select'|translate}}--
+                              
+                              <option *ngFor="let modulee of getHrModuleValues()" [value]="modulee">{{ modulee | hrModule| translate }}</option>
+                      </select>
+
+                      <div *ngIf="salaryItemGroup.get('hRModule').invalid &&salaryItemGroup.get('hRModule').touched"
+                          class="text-danger">
+                          {{ 'label.hrmodule' | translate }} required
+                      </div>
+
+                      <button type="button" (click)="removeSalaryItem(i)" class="btn btn-danger"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-trash-2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg></button>
+                  </div>
+                  <button type="button" (click)="addSalaryItem()" class="btn btn-dark">Add Salary Item</button>
+              </div>
+
+
+  
+  
+  
+              <button class="mt-4 btn btn-success  ml-2 " type="submit" [disabled]="addSalaryForm.invalid|| salaryItems.length === 0">Save
+  
+              </button>
+  
+  
+  
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>

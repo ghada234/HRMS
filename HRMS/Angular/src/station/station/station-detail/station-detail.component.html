@@ -1,0 +1,40 @@
+<section class="employee">
+
+    <div>
+
+        <div class="page-header mt-4">
+            <div class="row">
+                <div class="col-sm-12">
+                    <h3 class="page-title">Station Detail</h3>
+
+                    <div class="card mb-0 mt-4">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6 ">
+
+                                   
+                                    <h5 class="mt-3">Name :</h5> <p>{{station.name}}</p>
+                                    <h5 class="mt-3">Creation Date :</h5> <p>{{station.creationDate| date}}</p>
+                                    <h5 class="mt-3">Information :</h5> <p>{{station.information}}</p>
+                                    <!-- <h5 class="mt-3">Added By :</h5> <p>{{permission.addedByFirstName+ "  " +permission.addedByLastName }}</p> -->
+                                </div>
+
+
+
+                                <div class="col-md-6">
+
+                                   
+                                    <h5 class="mt-3">Parent:</h5> <p>{{station.place}}</p> 
+                                  
+                                     <h5 class="mt-3">Added By :</h5> <p>{{station.addedByFirstName+ "  " +station.addedByLastName }}</p> 
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,88 @@
+<section class="employee">
+    <div class="alert alert-fill-info" role="alert" *ngIf="isSignIn">
+        {{'toastr.signin'|translate}}
+    </div>
+
+    <div class="row mt-4 mb-4" *ngIf="!isSignIn">
+        <div class="col-md-9 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="card-title">{{'label.attendme'|translate}}</h6>
+
+                    <form [formGroup]="attenMeForm" (ngSubmit)="onsubmit()">
+
+
+                        <label class="form-label" style="display: block">{{'label.signinstatus' |translate}}</label>
+                        <select class="form-select" formControlName="signInStatus">
+
+
+
+                            <option disabled selected value="">-- {{'label.select'|translate}} --
+                                
+                                <option *ngFor="let exitTypee of getAttendTypeValues()" [value]="exitTypee">{{ exitTypee | attendanceType | translate }}</option>
+                        </select>
+
+                        <div *ngIf="signinControl.invalid && signinControl.touched" class="text-danger">
+                            {{'label.pleaseselect'|translate}}
+                             </div>
+
+
+<!-- 
+                        <label class="form-label" style="display: block">{{'label.calendar' |translate}}</label> -->
+                        <!-- <select class="form-select" formControlName="calenderId">
+
+
+
+                            <option *ngFor="let calender of calenders" [value]="calender?.id">
+
+                               {{calender.day}} {{ calender.monthName }} {{ calender.year }}
+                            </option>
+                        </select> -->
+
+                        <!-- <ng-select [searchable]="true" formControlName="calenderId">
+                            <ng-option *ngFor="let calender of calenders" 
+                                        [value]="calender?.id">
+                                        {{calender.day}} {{ calender.monthName }} {{ calender.year }}
+                            </ng-option>
+                          </ng-select> -->
+                     
+                      
+                        <app-input-text formControlName="signInDescribtion" [label]="'label.describtion' | translate"></app-input-text>
+
+                        <button class="mt-4 btn btn-success  ml-2 " type="submit"
+                        [disabled]="attenMeForm.invalid">Attend Me
+
+                    </button>
+
+
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- html
+Copy
+<h2>Select a Calendar:</h2>
+<select [(ngModel)]="selectedCalendarId">
+  <option value="">Select a Calendar</option>
+  <option *ngFor="let calendar of calendars" [value]="calendar.id">
+    {{ calendar.monthName }} {{ calendar.year }}
+  </option>
+</select>
+<button (click)="submitSelection()">Confirm</button>
+``` -->
+
+
+<!-- <h2>Select a date:</h2>
+<input
+  type="text"
+  class="form-control"
+  [(ngModel)]="selectedDate"
+  [bsConfig]="bsConfig"
+  bsDatepicker
+/> -->

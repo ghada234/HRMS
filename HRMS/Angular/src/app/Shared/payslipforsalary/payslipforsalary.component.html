@@ -1,0 +1,76 @@
+<div style="position:absolute;left:-15420px">
+    <div style="width:100%;display:flex;">
+        <div id="salarypayslip">
+            <div class="container payslip" style="width:80%;margin-right:auto;margin-left:auto;">
+
+
+
+
+                    <div class="payslip-header">
+                        <h2>Payslip</h2>
+                    </div>
+
+                    <div class="employee-info">
+                        <div style="width: 70%;">
+                            <h4 style="display: inline-block; margin: 2px 0px;">Employee Name:</h4>
+                            <p style="display: inline-block; margin: 2px 0px;">{{ salarypayslip.employeeFirstName + ' '
+                                + salarypayslip.employeeMiddleName + ' ' + salarypayslip.employeeLastName }}</p>
+                            <br>
+                            <h4 style="display: inline-block; margin: 2px 0px;">Employee Address:</h4>
+                            <p style="display: inline-block; margin: 2px 0px;">{{ salarypayslip.employeeAddress }}</p>
+                            <br>
+                            <h4 style="display: inline-block; margin: 2px 0px;">Employee Email:</h4>
+                            <p style="display: inline-block; margin: 2px 0px;">{{ salarypayslip.employeeEmail }}</p>
+                        </div>
+                        <div style="width: 50%;"></div>
+                    </div>
+
+                    <hr>
+
+                    <table class="payslip-table">
+                        <tr>
+                            <th>Payslip ID:</th>
+                            <td>{{ salarypayslip.id }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Start Date:</th>
+                            <td>{{ salarypayslip.startDate | date }}</td>
+                        </tr>
+                        <tr>
+                            <th>End Date:</th>
+                            <td>{{ salarypayslip.endDate | date }}</td>
+                        </tr>
+                        <tr>
+                            <th>Added By:</th>
+                            <td>{{ salarypayslip.addedByFirstName }} {{salarypayslip.addedByLastName }}</td>
+                        </tr>
+                        <tr>
+                            <th>Creation Date:</th>
+                            <td>{{salarypayslip.creationDate | date }}</td>
+                        </tr>
+                        <tr>
+                            <th>Total Salary:</th>
+                            <td>{{ salarypayslip.totalSalary }}</td>
+                        </tr>
+                    </table>
+
+                    <h3>Salary Items:</h3>
+                    <table class="payslip-table">
+                        <tr>
+                            <th>Name</th>
+                            <th>Amount</th>
+                        </tr>
+                        <tr *ngFor="let item of salarypayslip.salaryItems">
+                            <td>{{ item.name }}</td>
+                            <td>{{ item.amount }}</td>
+                        </tr>
+                    </table>
+
+                    <div class="payslip-footer">
+                        Printed on: {{ salarypayslip.creationDate | date }}
+                    </div>
+                </div>
+          
+        </div>
+    </div>

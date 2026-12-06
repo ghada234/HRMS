@@ -1,0 +1,82 @@
+<section class="Permission">
+    <h3>Contract List</h3>
+
+    <div class="row" style="margin-top: 20px;">
+        <div class="col-md-12 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="card-title">Contract Info </h6>
+
+
+                    <div class="table-responsive">
+                        <button type="button" class="btn btn btn-dark btn-icon-text mb-2 mb-md-0" routerLink="add">
+
+                            Add Contract
+                        </button>
+
+                        <table id="dataTableExample" class="table">
+                            <thead>
+                                <tr>
+                                    <th>ContractName</th>
+                                    <th>EmployeeName</th>
+                                    <th>Department Name</th>
+                                    <th></th>
+
+                                </tr>
+
+                            </thead>
+                            <tbody>
+
+                                <tr *ngFor="let item of contractList">
+
+                                    <td>{{item?.contractTitle}}</td>
+
+                                    <td></td>
+
+                                    <td>{{item?.departmentName}}</td>
+
+                                    <td><a class="btn btn btn-dark" routerLink="edit/{{item?.id}}">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="feather feather-edit btn-icon-prepend">
+                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7">
+                                            </path>
+                                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z">
+                                            </path>
+                                        </svg>
+
+                                        Edit
+                                    </a>
+
+                                </td>
+
+                                <td><a class="btn btn btn-danger" href="/en-us/Employees/Edit/1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round"
+                                        class="feather feather-x">
+                                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                                    </svg>
+
+                                    Delete
+                                </a></td>
+
+
+
+
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

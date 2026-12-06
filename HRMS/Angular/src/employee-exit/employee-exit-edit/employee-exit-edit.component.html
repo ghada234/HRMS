@@ -1,0 +1,59 @@
+<section class="employee">
+
+
+    <div class="row mt-4 mb-4">
+        <div class="col-md-9 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="card-title">{{'sectionedit.employeeexit'|translate}}</h6>
+
+                    <form [formGroup]="editExitFrom" (ngSubmit)="onsubmit()">
+
+                        <label class="form-label" style="display: block">{{'label.type'|translate}}</label>
+                        <select class="form-select"  formControlName="type">
+                            <option disabled selected value="">-- {{'label.select'|translate}}
+                                
+                                <option *ngFor="let exitTypee of getExitTypeValues()" [value]="exitTypee">{{ exitTypee | exitType| translate }}</option>
+                        </select>
+
+
+                        <label class="form-label" style="display: block">{{'label.date'|translate}}</label>
+
+                        <input type="text" placeholder="Datepicker" class="form-control" bsDatepicker
+                            formControlName="date">
+
+
+                        <app-input-text formControlName="describtion"
+                            [label]="'label.describtion' | translate"></app-input-text>
+
+
+                        <label class="form-label" style="display: block">{{'label.employee'|translate}}</label>
+
+                        <ng-select [searchable]="true" formControlName="employeeId">
+                            <ng-option *ngFor="let emp of  employeeList" [value]="emp?.id">
+                                {{ emp?.firstName + emp?.lastName}}
+                            </ng-option>
+                        </ng-select>
+
+                        <div class="form-check mt-3 mb-3">
+                            <input class="form-check-input" type="checkbox" value="" id="flexCheckChecked" class="ml-4"
+                                formControlName="isConductedInterview" checked>
+                            <label class="form-check-label" for="flexCheckChecked">
+                                {{'label.isconductedinterview'|translate}}
+                            </label>
+                        </div>
+
+
+                        <button class="mt-4 btn btn-success  ml-2 " [disabled]="editExitFrom.disabled"
+                            type="submit">{{'sectionedit.employeeexit'|translate}}
+
+                        </button>
+
+
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

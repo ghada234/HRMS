@@ -1,0 +1,137 @@
+<section class="employee">
+
+    <div>
+
+        <div class="page-header mt-4">
+            <div class="row">
+                <div class="col-sm-12">
+                    <h3 class="page-title">{{'sectiondetail.permission'|translate}}</h3>
+
+                    <div class="card mb-0 mt-4">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="d-flex justify-content-between">
+                                        <h5>{{'label.canview'|translate}}</h5>
+
+                                        <span *ngIf="permission?.canView">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round"
+                                                class="feather feather-check">
+                                                <polyline points="20 6 9 17 4 12"></polyline>
+                                            </svg>
+                                        </span>
+                                        <span *ngIf="!permission?.canView">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round"
+                                                class="feather feather-x">
+                                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                                            </svg>
+                                        </span>
+
+
+                                    </div>
+
+                                    <div class="d-flex justify-content-between">
+                                        <h5>{{'label.caninsert'|translate}}</h5>
+
+                                        <span *ngIf="permission?.canInsert">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round"
+                                                class="feather feather-check">
+                                                <polyline points="20 6 9 17 4 12"></polyline>
+                                            </svg>
+                                        </span>
+                                        <span *ngIf="!permission?.canInsert">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round"
+                                                class="feather feather-x">
+                                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                                            </svg>
+                                        </span>
+
+
+                                    </div>
+
+
+                                    <div class="d-flex justify-content-between">
+                                        <h5>{{'label.canedit'|translate}}</h5>
+
+                                        <span *ngIf="permission?.canEdit">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round"
+                                                class="feather feather-check">
+                                                <polyline points="20 6 9 17 4 12"></polyline>
+                                            </svg>
+                                        </span>
+                                        <span *ngIf="!permission?.canEdit">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round"
+                                                class="feather feather-x">
+                                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                                            </svg>
+                                        </span>
+
+
+                                    </div>
+
+
+
+                                    <div class="d-flex justify-content-between">
+                                        <h5>{{'label.candelete'|translate}}</h5>
+
+                                        <span *ngIf="permission?.canDelete">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round"
+                                                class="feather feather-check">
+                                                <polyline points="20 6 9 17 4 12"></polyline>
+                                            </svg>
+                                        </span>
+                                        <span *ngIf="!permission?.canDelete">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                                stroke-linecap="round" stroke-linejoin="round"
+                                                class="feather feather-x">
+                                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                                            </svg>
+                                        </span>
+
+
+                                    </div>
+
+
+
+
+
+
+                                </div>
+
+                                <div class="col-md-6 text-center">
+                                    <h5 class="mt-3"> {{'label.employee'|translate}}:</h5> <p>{{permission?.employeeFirstName + " " + permission?.employeeLastName}}</p> 
+                                    <h5 class="mt-3">{{'label.menuitem'|translate}} :</h5> <p>{{permission.menuItemName}}</p>
+                                    <h5 class="mt-3">{{'label.addedby'|translate}} :</h5> <p>{{permission.addedByFirstName+ "  " +permission.addedByLastName }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+</section>

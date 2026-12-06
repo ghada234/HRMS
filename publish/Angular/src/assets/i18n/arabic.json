@@ -1,0 +1,246 @@
+{
+    "home": {
+      "dir":"rtl",
+      "direction":"right",
+      "cellAlignmentClass": "rtl-text"
+    },
+
+    "header":{
+      "dashboard":"لوحه التحكم",
+      "master":"الرئيسيه",
+      "attendance":"الحضور",
+      "attendme":"تسجيل الحضور",
+      "leave":"تسجيل الانصراف",
+
+      "setting":"الاعدادات",
+      "employee":"الموظفون",
+      "permission":"الصلاحيات",
+      "menuitem":"عناصر القائمه",
+      "jobtitle":"المسمى الوظيفى",
+      "station":"المراكز",
+      "departement":"الاقسام",
+      "project":"المشاريع",
+      "contract":"عقود العمل",
+
+      "timesheetphase":"الجدول الزمنى",
+      "timesheetrecord":"سجلات الجدول الزمنى",
+      "employeeexit": "خروج الموظفين",
+      "employeememo": "مذكرة الموظفين",
+      "employeetermination": "إنهاء الخدمة للموظفين",
+      "employeecomplaint": "شكوى الموظفين",
+      "employeewarning": "تحذير الموظفين",
+      "employeeofmonth":"موظف الشهر ",
+      "employeebadge":"شاره الموظف",
+      "timesheet":"سجل المشاريع",
+      "loan":"قرض",
+      "commission":"عموله"
+
+    },
+
+    "sectionButton":{
+      "employee":"اضافه موظف",
+      "permission":"اضافه صلاحيه",
+      "menuitem":"اضافه عنصر للقائمه",
+      "jobtitle":"اضافه مسمى وظيفي",
+      "station":"اضافه مركز",
+      "departement":"اضافه قسم",
+      "project":"اضافه مشروع",
+      "contract":"اضافه عقد",
+
+      "timesheetphase":"اضافه جدول زمني",
+      "timesheetrecord":"اضافه سجل زمنى",
+      "employeeexit": "إضافة خروج",
+  "employeememo": "إضافة مذكرة",
+  "employeetermination": "إضافة إنهاء",
+  "employeecomplaint": "إضافة شكوى",
+  "employeewarning": "إضافة تحذير",
+  "loan":"اضافه قرض",
+  "commission":"اضافه عموله"
+
+    },
+
+    "sectionInfo":{
+      "employee":"معلومات الموظفين",
+      "permission":"معلومات الصلاحيات",
+      "menuitem":"معلومات عناصر القائمه",
+      "jobtitle":"معلومات المسمي الوظيفي",
+      "station":"معلومات المراكز",
+      "departement":"معلومات الاقسام",
+      "project":"معلومات المشاريع",
+      "contract":"معلومات العقود",
+
+      "timesheetphase":"معلومات الجداول الزمنيه",
+      "timesheetrecord":"معلومات سجل الجداول",
+      "employeeexit": "معلومات الخروج",
+      "employeememo": "معلومات المذكرة",
+      "employeetermination": "معلومات الإنهاء",
+      "employeecomplaint": "معلومات الشكوى",
+      "employeewarning": "معلومات التحذير",
+      
+      "attendance":"معلومات الحضور",
+      "loan":"معلومات القرض",
+      "commission":"معلومات العموله"
+
+    },
+
+    "label": {
+      "firstname": "الاسم الأول",
+      "middlename": "الاسم الأوسط",
+      "lastname": "اسم العائلة",
+      "gender": "النوع",
+      "mobilenumber": "رقم الجوال",
+      "email": "البريد الإلكتروني",
+      "creationdate": "تاريخ الإنشاء",
+      "startdate":"تاريخ البدء",
+      "enddate":"تاريخ الانتهاء",
+      "password": "كلمة المرور",
+      "address": "العنوان",
+      "city": "المدينة",
+      "province": "المحافظة",
+      "homephonenumber": " الهاتف المنزلي",
+      "birthdate": "تاريخ الميلاد",
+      "officephonenumber": "رقم هاتف المكتب",
+      "emergancyname": "اسم شخص الاتصال في حالات الطوارئ",
+      "emergancymobile": "رقم جوال شخص الاتصال في حالات الطوارئ",
+      "matrialstatus": "الحالة لاجتماعية",
+      "countery": "البلد",
+      "emplyeeid": "رقم الموظف",
+       "profile": "الملف الشخصي",
+       "addedby":"اضيف بواسطه",
+       "personalinformation":"المعلومات الشخصيه",
+
+       "emergancycontact":"ارقام الطوارئ",
+
+       "name":"الأسم",
+       
+        "employee": "الموظف",
+        "menuitem":"عنصر القائمه",
+        "canview": "يمكن العرض",
+        "caninsert": "يمكن الإدخال",
+        "candelete": "يمكن الحذف",
+        "canedit": "يمكن التعديل",
+        "navigationurl": "رابط التنقل",
+        "describtion":"الوصف",
+        "parent":"الأب",
+        "place":"المكان",
+        "information":"المعلومات",
+        "contacttele": "رقم الاتصال",
+  "contactname": "اسم الشخص الذي يمكن الاتصال به",
+  "departement":"القسم",
+  "station":"المركز",
+  "date":"التاريخ",
+  "requiredtimeinminutes": "الوقت المطلوب بالدقائق",
+  "timesheetphasename": "اسم مرحلة الجدول الزمني",
+  "timesheetphaseproject": "مشروع مرحلة الجدول الزمني",
+  "note":"ملاحظات",
+  "title": "العنوان",
+  "employees": "الموظفون",
+  "fromemployee":"من الموظف",
+  "type": "النوع",
+  "isconductedinterview": "تم إجراء مقابلة",
+  "hiredate": "تاريخ التوظيف",
+  "islastcontract": "هل آخر عقد",
+  "jobtitle": "الوظيفة",
+  "employeetitle": "عنوان الموظف",
+  "attendme":"تسجيل حضور ",
+  "signinstatus":"حاله تسجيل الدخول",
+  "calendar":"التقويم",
+  "signoutstatus":"حاله تسجيل خروج",
+  "signoutduration":"مده تسجيل الخروج",
+  "signin":"تسجيل الدخول",
+      "signout":"تسجيل الخروج",
+      "employeeofmonth":"موظف الشهر ",
+      "select":"اختار",
+"pleaseselect":"غير مسموح .. من فضلك اختار",
+"amount":"كميه"
+
+
+      
+    },
+
+    
+      "sectionedit": {
+        "employee": "تعديل الموظف",
+        "permission": "تعديل الصلاحية",
+        "menuitem": "تعديل عنصر القائمة",
+        "jobtitle": "تعديل الوظيفة",
+        "station": "تعديل المركز",
+        "departement": "تعديل القسم",
+        "project": "تعديل المشروع",
+        "contract": "تعديل العقد",
+        "timesheetphase": "تعديل مرحلة الجدول الزمني",
+        "timesheetrecord": "تعديل سجل الجدول الزمني",
+        "employeeexit": "تعديل خروج",
+        "employeememo": "تعديل مذكرة",
+        "employeetermination": "تعديل إنهاء الخدمة",
+        "employeecomplaint": "تعديل شكوى",
+        "employeewarning": "تعديل تحذير",
+        "badges":"تعديل الشاره",
+        "loan":"تعديل القرض"
+        
+      },
+
+      "sectiondetail": {
+        "employee": "تفاصيل الموظف",
+        "permission": "تفاصيل الصلاحيات",
+        "menuitem": "تفاصيل عنصر القائمة",
+        "jobtitle": "تفاصيل الوظيفه",
+        "station": "تفاصيل المحطه",
+        "departement": "تفاصيل الفسم",
+        "project": "تفاصيل المشروع",
+        "contract": "تفاصيل العقد",
+        "timesheetphase": "تفاصيل مرحله الجدول الزمني",
+        "timesheetrecord": "تفاصيل سجل الجدول الزمني",
+        "employeeexit": "تفاصيل الخروج",
+        "employeememo": "تفاصيل المذكرة",
+        "employeetermination": "تفاصيل الإنهاء",
+        "employeecomplaint": "تفاصيل الشكوى",
+        "employeewarning": "تفاصيل التحذير",
+        "badges": "تفاصيل شاره الموظف"
+        
+       
+      },
+
+      "toastr":{
+        "signin":"تم تسجيل دخولك بالفعل اليوم",
+        "signout":"تم تسجيل خروجك بالفعل اليوم"
+      },
+
+      "exitTypes": {
+        "Resignation": "استقالة",
+        "Retirement": "تقاعد",
+        "End_of_Contract": "انتهاء العقد",
+        "End_of_Project": "انتهاء المشروع",
+        "Dismissal": "فصل",
+        "Layoff": "تسريح",
+        "Termination_by_Mutual_Agreement": "إنهاء بالاتفاق المتبادل",
+        "End_of_Temporary_Appointment": "انتهاء التعيين المؤقت",
+        "Death": "وفاة",
+        "Abandonment": "تخلُّف"
+      },
+      "contractTypes": {
+        "Contractual": "عقد",
+        "probationary": "تجريبي",
+        "Permenant": "دائم"
+      },
+      "badgesTypes":{
+
+        "Team_Player": "لاعب فريق",
+        "Creative": "مبدع",
+        "Expert": "خبير",
+        "Strategist": "مستراتيجي",
+        "Cooperative": "متعاون"
+      },
+      "attendanceTypes":{
+
+        "Regular": "عادي",
+        "Casual": "عارضي",
+        "Meeting": "اجتماع"
+       }
+      
+
+  
+  
+    
+
+  }

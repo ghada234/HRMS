@@ -1,0 +1,75 @@
+<section class="employee">
+
+
+    <div class="row mt-4 mb-4">
+        <div class="col-md-9 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="card-title">{{'header.employeeexit'|translate}}</h6>
+
+                    <form [formGroup]="AddExitForm" (ngSubmit)="onsubmit()">
+
+                        <label class="form-label" style="display: block">{{'label.type'|translate}}</label>
+                        <select class="form-select"  formControlName="type">
+                            <option disabled selected value="">-- {{'label.select'|translate}}
+                                
+                                <option *ngFor="let exitTypee of getExitTypeValues()" [value]="exitTypee">{{ exitTypee | exitType| translate }}</option>
+                        </select>
+
+
+
+             
+                                    <label class="form-label" style="display: block">{{'label.date'|translate}}</label>
+
+                                    <input type="text" placeholder="Datepicker" class="form-control" bsDatepicker
+                                        formControlName="date">
+
+
+                        <!-- <app-input-text formControlName="describtion" [label]="'label.describtion' | translate"></app-input-text> -->
+                        <div class="mb-3">
+                            <label for="exampleFormControlTextarea1" class="form-label">{{'label.describtion' | translate}}</label>
+                            <textarea class="form-control" id="exampleFormControlTextarea1" rows="5" formControlName="describtion"></textarea>
+                          </div>
+  
+                          <div *ngIf="AddExitForm.get('describtion').invalid &&AddExitForm.get('describtion').touched" class="text-danger">
+                            {{ 'label.describtion' | translate }} required
+                          </div>
+  
+
+                        <label class="form-label" style="display: block">{{'label.employee'|translate}}</label>
+
+                        <ng-select [searchable]="true" formControlName="employeeId"   placeholder="-- {{'label.select'|translate}}
+                                            
+                        --">
+                            <ng-option *ngFor="let emp of  employeeList" 
+                                        [value]="emp?.id">
+                                        {{ emp?.firstName + "  "+ emp?.lastName}}
+                            </ng-option>
+                          </ng-select>
+
+                          <div *ngIf="employeeControl.invalid && employeeControl.touched" class="text-danger">
+                            {{'label.pleaseselect'|translate}}
+                             </div>
+
+                          <div class="form-check mt-3 mb-3">
+                            <input class="form-check-input" type="checkbox" value="" id="flexCheckChecked"  class="ml-4" formControlName="isConductedInterview" checked>
+                            <label class="form-check-label" for="flexCheckChecked">
+                                {{'label.isconductedinterview'|translate}}
+                            </label>
+                          </div>
+
+
+                        <button class="mt-4 btn btn-success  ml-2 " type="submit"  [disabled]="AddExitForm.invalid"
+                      >Save Exit
+
+                    </button>
+
+
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

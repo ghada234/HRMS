@@ -1,0 +1,23 @@
+.title{color: #333333;
+
+font-weight: 500;
+margin-right: 30px;
+width: 25%;
+
+
+}
+
+
+.personal-info li .text {
+    color: #888888;
+    display: block;
+    overflow: hidden;
+}
+li{
+    list-style-type: none;
+}
+
+.profile-view .profile-basic .profile-info-left {
+  
+  
+}

@@ -1,0 +1,259 @@
+<section class="employee">
+
+
+    <div class="row mt-4 mb-4">
+        <div class="col-md-9 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="card-title">{{'sectionButton.employee'|translate}}</h6>
+
+                    <div>
+                        <form [formGroup]="addEmployeeForm" (ngSubmit)="onsubmit()">
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <app-input-text formControlName="firstName" [label]="'label.firstname' | translate"></app-input-text>
+
+                                </div>
+
+                                <div class="col-md-6">
+                                    <app-input-text formControlName="middleName"
+                                    [label]="'label.middlename' | translate"></app-input-text>
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <app-input-text formControlName="lastName" [label]="'label.lastname' | translate"></app-input-text>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <app-input-text formControlName="password" [label]="'label.password' | translate"></app-input-text>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <app-input-text formControlName="email" [label]="'label.email' | translate"></app-input-text>
+
+                                </div>
+
+                                <div class="col-md-6">
+                                    <app-input-text formControlName="address" [label]="'label.address' | translate"></app-input-text>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <app-input-text formControlName="city" [label]="'label.city' | translate"></app-input-text>
+
+                                </div>
+
+                                <div class="col-md-6">
+                                    <app-input-text formControlName="province" [label]="'label.province' | translate"></app-input-text>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <app-input-text formControlName="mobileNumber"
+                                    [label]="'label.mobilenumber' | translate"></app-input-text>
+
+                                </div>
+
+                                <div class="col-md-6">
+                                    <app-input-text formControlName="homePhoneNumber"
+                                    [label]="'label.homephonenumber' | translate"></app-input-text>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <app-input-text formControlName="officePhoneNumber"
+                                    [label]="'label.officephonenumber' | translate"   ></app-input-text>
+
+                                </div>
+
+                                <div class="col-md-6">
+                                    <app-input-text formControlName="emergancyContactPersonName"
+                                    [label]="'label.emergancyname' | translate"></app-input-text>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <app-input-text formControlName="emergancyContactPersonMobile"
+                                    [label]="'label.emergancymobile' | translate"></app-input-text>
+
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label" style="display: block">{{'label.birthdate' |translate}}</label>
+
+                                    <input type="text" placeholder="Datepicker" class="form-control" bsDatepicker
+                                        formControlName="birthDate"  [dateCustomClasses]="dateCustomClasses"  [bsConfig]="bsConfig">
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="form-label" style="display: block">{{'label.gender' |translate}}</label>
+                                    <select class="form-select" formControlName="gender">
+
+
+                                        <option disabled selected value="">-- {{'label.select'|translate}}
+                                            
+                                            --</option>
+
+
+
+                                        <option *ngFor="let gender of genderList" [value]="gender.value">{{gender.name}}
+                                        </option>
+                                    </select>
+
+                                    <div *ngIf="genderControl.invalid && genderControl.touched" class="text-danger">
+                                     {{'label.pleaseselect'|translate}}
+                                      </div>
+
+                                </div>
+
+                                <div class="col-md-6">
+
+                                    <label class="form-label" style="display: block">{{'label.matrialstatus' |translate}}</label>
+                                    <select class="form-select" formControlName="martialStatus">
+                                        <option disabled selected value="">-- {{'label.select'|translate}}
+                                            
+                                            --</option>
+
+
+
+                                        <option *ngFor="let matrial of matrialStatusList" [value]="matrial.value">
+                                            {{matrial.name}}</option>
+                                    </select>
+
+                                    <div *ngIf="martialControl.invalid && martialControl.touched" class="text-danger">
+                                        {{'label.pleaseselect'|translate}}
+                                         </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="form-label" style="display: block">{{'label.countery' |translate}}</label>
+                                    <select class="form-select" formControlName="countryId">
+
+                                        <option disabled selected value="">-- {{'label.select'|translate}}
+                                            
+                                            --</option>
+
+
+                                        <option *ngFor="let country of countrylist" [value]="country.id">
+                                            {{country.name}}
+                                        </option>
+                                    </select>
+
+                                    <div *ngIf="counteyControl.invalid && counteyControl.touched" class="text-danger">
+                                        {{'label.pleaseselect'|translate}}
+                                         </div>
+                                    
+
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label" style="display: block" >{{'label.jobtitle'|translate}}</label>
+                                   
+
+                                    <ng-select  [searchable]="true" formControlName="JobTitleIds" [multiple]="true" placeholder="-- {{'label.select'|translate}}--">
+                                        <!-- <ng-option value=0 disabled selected>-- {{'label.select'|translate}}--</ng-option> -->
+                                        <ng-option *ngFor="let job of  jobtitlelist" 
+                                                    [value]="job?.id">
+                                                    {{ job.name}}
+                                        </ng-option>
+                                      </ng-select>
+
+                                      <div *ngIf="JobtitleControl.invalid && JobtitleControl.touched" class="text-danger">
+                                        {{'label.pleaseselect'|translate}}
+                                         </div>
+
+                                </div>
+
+                            </div>
+
+
+
+             
+                            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                            <button class="mt-4 btn btn-success  ml-2 " type="submit"
+                                [disabled]="addEmployeeForm.invalid">Save Employee
+
+                            </button>
+
+                        </form>
+
+
+
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+</section>

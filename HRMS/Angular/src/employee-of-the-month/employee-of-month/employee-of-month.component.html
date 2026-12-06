@@ -1,0 +1,94 @@
+
+<!-- 
+<div>
+    <h3>basic</h3>
+    <ngx-datatable
+      class='material striped'
+      [rows]='rows'
+      [columns]='[{name:"Name"},{name:"Gender"},{name:"Company"}]'
+      [columnMode]='"force"'
+      [headerHeight]='50'
+      [footerHeight]='50'
+      (select)="log($event)"
+      [rowHeight]='"auto"'>
+      <ngx-datatable-column prop="text">
+        <ng-template ngx-datatable-header-template>
+          <input type="text" value="select me"/>
+        </ng-template>
+      </ngx-datatable-column>
+    </ngx-datatable>
+  </div> -->
+
+  <section class="Permission" style="margin:30px 0px">
+    <h3>{{'header.employeeofmonth'|translate}}</h3>
+
+    <div class="row" style="margin-top: 20px;">
+        <div class="col-md-12 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="card-title">{{'sectionInfo.employee'|translate}} </h6>
+
+                    <ngx-datatable class="material container striped" [rows]="employeeList"   [limit]="10"  [columnMode]='"force"' [headerHeight]="50" [footerHeight]="50" rowHeight="auto"   [scrollbarH]="isSmallDevice() ? true : false"  style="margin-top: 20px;"
+                    
+                    dir="{{'home.dir'| translate}}"
+                    >
+  
+                        <ngx-datatable-column name="{{'label.name'|translate}}" [style.text-align]="'home.direction' | translate">
+                            <ng-template let-row="row" ngx-datatable-cell-template>
+                                {{ row?.firstName + " "+row?.lastName | titlecase }}
+                            </ng-template>
+                        </ngx-datatable-column>
+                       
+                       
+                    
+                      
+                      
+                      
+                      <ngx-datatable-column name="{{'label.email'|translate}}" >
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            {{row?.email}}
+                        </ng-template>
+                      </ngx-datatable-column>
+                      
+                      
+                      <ngx-datatable-column name="{{'label.creationdate'|translate}}" >
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                            {{row?.creationDate | date}}
+                        </ng-template>
+                      </ngx-datatable-column>
+                      
+                      
+                      <ngx-datatable-column name="Action">
+                        <ng-template let-row="row" ngx-datatable-cell-template>
+                         
+                          <a *appIsGranted="{ menuURL: 'empofmonth', permissionType: 'Edit' }" class="btn btn-secondary"  style="margin-right: 5px;" (click)="AddToEmpMonth(row?.id)">
+                            
+                      
+                            {{'header.employeeofmonth'|translate}}
+                          </a>
+                    
+                          <a class="btn btn btn-success"   routerLink="/layout/employee/detail/{{row.id}}" style="margin-right: 5px;">
+                                           
+                      
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-eye"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                          </a>
+                    
+                      
+                          </ng-template>
+                          
+                      </ngx-datatable-column>
+                      
+                    
+                      
+                      
+                      </ngx-datatable>
+                    
+
+                    </div>
+                    </div>
+                    </div>
+                    </div>
+                    </section>
+
+
+

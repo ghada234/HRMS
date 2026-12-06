@@ -1,0 +1,29 @@
+
+<section class="employee" style="margin:30px 0px">
+
+
+    <div class="row mt-4 mb-4">
+        <div class="col-md-9 grid-margin stretch-card">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="card-title">{{'sectionedit.timesheetphase'|translate}}</h6>
+
+                    <form [formGroup]=" EditTimesheetForm" (ngSubmit)="onsubmit()">
+
+                        <app-input-text formControlName="name" [label]="'label.name' | translate"></app-input-text>
+                    
+
+                        <button class="mt-4 btn btn-success  ml-2 " type="submit"
+                        [disabled]=" EditTimesheetForm.invalid">{{'sectionedit.timesheetphase'|translate}}
+
+                    </button>
+
+
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
